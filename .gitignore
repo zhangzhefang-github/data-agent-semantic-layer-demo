@@ -216,3 +216,27 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local virtual environments
+.venv/
+.venvs/
+
+# Local databases
+*.duckdb
+*.db
+*.sqlite
+*.sqlite3
+
+# Wren runtime outputs
+.wren/
+target/
+
+# Secrets
+.env
+*.key
+*.pem
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store

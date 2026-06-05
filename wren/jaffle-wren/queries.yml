@@ -1,0 +1,14 @@
+# Curated NL-SQL pairs for this project.
+# These are auto-loaded into memory on `wren memory index`.
+# Use `wren memory dump` to export pairs from memory to this file.
+# Format: same as `wren memory dump` output.
+version: 1
+pairs:
+  - nl: How many customers placed more than one order?
+    sql: SELECT COUNT(*) AS repeat_customer_count FROM customers WHERE number_of_orders >= 2
+  - nl: What are the top 5 customers by total revenue?
+    sql: SELECT c.customer_id, c.first_name, c.last_name, SUM(o.amount) AS total_revenue FROM customers c JOIN orders o ON c.customer_id = o.customer_id WHERE o.status <> 'returned' GROUP BY c.customer_id, c.first_name, c.last_name ORDER BY total_revenue DESC LIMIT 5
+  - nl: What is the monthly order count trend?
+    sql: SELECT DATE_TRUNC('month', order_date) AS order_month, COUNT(*) AS order_count FROM orders GROUP BY order_month ORDER BY order_month
+  - nl: How many active customers do we have?
+    sql: WITH max_date AS (SELECT MAX(order_date) AS max_order_date FROM orders) SELECT COUNT(DISTINCT o.customer_id) AS active_customer_count FROM orders o CROSS JOIN max_date m WHERE o.status <> 'returned' AND o.order_date >= m.max_order_date - INTERVAL '90 days'

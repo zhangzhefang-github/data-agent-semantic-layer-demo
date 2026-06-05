@@ -1,0 +1,53 @@
+name: customers
+table_reference:
+  catalog: jaffle_shop
+  schema: main
+  table: customers
+columns:
+  - name: customer_id
+    type: INTEGER
+    is_calculated: false
+    not_null: true
+    is_primary_key: true
+    properties:
+      description: "Unique customer identifier."
+  - name: first_name
+    type: VARCHAR
+    is_calculated: false
+    not_null: false
+    properties:
+      description: "Customer first name. PII."
+  - name: last_name
+    type: VARCHAR
+    is_calculated: false
+    not_null: false
+    properties:
+      description: "Customer last name. PII."
+  - name: first_order
+    type: DATE
+    is_calculated: false
+    not_null: false
+    properties:
+      description: "Date of the customer's first order."
+  - name: most_recent_order
+    type: DATE
+    is_calculated: false
+    not_null: false
+    properties:
+      description: "Date of the customer's most recent order."
+  - name: number_of_orders
+    type: BIGINT
+    is_calculated: false
+    not_null: false
+    properties:
+      description: "Number of orders placed by the customer."
+  - name: customer_lifetime_value
+    type: DOUBLE
+    is_calculated: false
+    not_null: false
+    properties:
+      description: "Total value of the customer's completed order history."
+primary_key: customer_id
+cached: false
+properties:
+  description: "Customer dimension with derived order history facts."

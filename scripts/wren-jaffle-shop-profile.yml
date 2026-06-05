@@ -1,0 +1,3 @@
+datasource: duckdb
+url: /home/zzf/data-agent-demo-data/jaffle_shop_duckdb
+format: duckdb

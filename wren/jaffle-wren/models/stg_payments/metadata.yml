@@ -1,0 +1,35 @@
+name: stg_payments
+table_reference:
+  catalog: jaffle_shop
+  schema: main
+  table: stg_payments
+columns:
+  - name: payment_id
+    type: INTEGER
+    is_calculated: false
+    not_null: true
+    is_primary_key: true
+    properties:
+      description: "Staged payment id."
+  - name: order_id
+    type: INTEGER
+    is_calculated: false
+    not_null: false
+    properties:
+      description: "Staged order id associated with the payment."
+  - name: payment_method
+    type: VARCHAR
+    is_calculated: false
+    not_null: false
+    properties:
+      description: "Payment method: credit_card, coupon, bank_transfer, or gift_card."
+  - name: amount
+    type: DOUBLE
+    is_calculated: false
+    not_null: false
+    properties:
+      description: "Staged payment amount."
+primary_key: payment_id
+cached: false
+properties:
+  description: "Staged payment view normalized from raw_payments."

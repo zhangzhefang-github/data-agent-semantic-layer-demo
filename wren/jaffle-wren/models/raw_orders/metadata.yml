@@ -1,0 +1,35 @@
+name: raw_orders
+table_reference:
+  catalog: jaffle_shop
+  schema: main
+  table: raw_orders
+columns:
+  - name: id
+    type: INTEGER
+    is_calculated: false
+    not_null: true
+    is_primary_key: true
+    properties:
+      description: "Raw source order id."
+  - name: user_id
+    type: INTEGER
+    is_calculated: false
+    not_null: false
+    properties:
+      description: "Raw customer id associated with the order."
+  - name: order_date
+    type: DATE
+    is_calculated: false
+    not_null: false
+    properties:
+      description: "Raw order date."
+  - name: status
+    type: VARCHAR
+    is_calculated: false
+    not_null: false
+    properties:
+      description: "Raw order status."
+primary_key: id
+cached: false
+properties:
+  description: "Raw order seed data from jaffle_shop."
